@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog Voice Reader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <div class="container">
+    <div class="player-floating">
+      <div class="player-card" id="player">
+        <div class="cover">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#222" />
+                <stop offset="100%" stop-color="#333" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" fill="url(#g)" />
+            <circle cx="20" cy="32" r="6" fill="#888" />
+            <rect x="30" y="22" width="8" height="20" rx="2" fill="#999" />
+            <rect x="42" y="18" width="6" height="28" rx="2" fill="#777" />
+          </svg>
+        </div>
+        <div class="controls">
+          <div class="title" id="track-title">Now Playing</div>
+          <div class="control-row">
+            <button id="play" class="play-btn">Play</button>
+            <div class="time"><span id="current">0:00</span> / <span id="duration">0:00</span></div>
+          </div>
+          <input id="seek" type="range" min="0" max="100" value="0" />
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+      </div>
+    </div>
+     <div class="card">
+       <div class="top-row">
+         <div class="hero">
+           <h1>Blog Voice Reader</h1>
+          
+         </div>
+        
+         <div class="mode-ctrl" id="mode-ctrl">
+           <label>Playback</label>
+           <div id="mode-dd" class="select-btn" tabindex="0" role="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="mode-list">
+             <span id="mode-dd-text">Auto (detect & decide)</span>
+             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+           </div>
+           <ul id="mode-list" class="select-menu" role="listbox">
+             <li role="option" data-value="" aria-selected="true">Auto (detect & decide)</li>
+             <li role="option" data-value="original" aria-selected="false">Original language</li>
+             <li role="option" data-value="translate_hi" aria-selected="false">Translated to Hindi</li>
+           </ul>
+           <!-- Hidden native select used by existing JS fetch logic -->
+           <select id="mode" hidden>
+             <option value="">Auto (detect & decide)</option>
+             <option value="original">Original language</option>
+             <option value="translate_hi">Translated to Hindi</option>
+           </select>
+         </div>
+       </div>
+     <div class="grid">
+       <div class="section">
+         <h2>1. Read a blog URL</h2>
+         <form id="frm-url" class="row">
+           <input id="url" type="url" placeholder="https://medium.com/..." required />
+           <button id="go-url" type="submit">Read</button>
+         </form>
+       </div>
+
+       <div class="section">
+         <h2>2. Read your own text</h2>
+         <form id="frm-text">
+           <textarea id="text" placeholder="Write or paste any text here..."></textarea>
+           <div style="display:flex; gap: 12px; justify-content:flex-end; margin-top: 10px;">
+             <button id="go-text" type="submit">Read Text</button>
+           </div>
+         </form>
+       </div>
+
+       <div class="section">
+         <h2>3. Drag & drop a PDF</h2>
+         <div id="dropzone" class="dropzone">Drop a PDF here or click to select</div>
+         <input id="pdf-input" type="file" accept="application/pdf" style="display:none;" />
+       </div>
+     </div>
+
+     <div class="status" id="status"></div>
+     <div class="player" id="legacy-player" style="display:none;">
+     </div>
+   </div>
+   <footer>
+     Tip: Hinglish text is translated to Hindi automatically for more natural speech.
+   </footer>
+ </div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>
