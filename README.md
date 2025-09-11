@@ -24,13 +24,19 @@ Turn any blog URL, your own text, or a PDF into natural speech. The app auto-det
 ## Project Structure
 ```
 pdf_reader/
-├── app.py                 # Flask app + endpoints
+├── api/
+│   └── index.py           # Flask app + endpoints (Vercel-compatible)
 ├── blog_reader.py         # Fetching, parsing, language detection, translation, TTS
+├── static/
+│   ├── app.js            # Frontend JavaScript
+│   └── styles.css        # CSS styles
 ├── templates/
-│   └── index.html         # UI (URL/Text/PDF + top-right player card)
-├── outputs/               # Generated MP3 files
-├── uploads/               # Uploaded PDFs
-└── requirements.txt
+│   └── index.html        # UI (URL/Text/PDF + top-right player card)
+├── outputs/              # Generated MP3 files (local dev)
+├── uploads/              # Uploaded PDFs (local dev)
+├── vercel.json           # Vercel deployment configuration
+├── .vercelignore         # Files to exclude from deployment
+└── requirements.txt      # Python dependencies
 ```
 
 ## Requirements
@@ -57,11 +63,36 @@ python -m pip install -r requirements.txt
 
 3) Run the server
 ```bash
-python app.py
+python api/index.py
 ```
 
 4) Open the app
-- http://127.0.0.1:5000/
+- http://127.0.0.1:5000/ (or http://127.0.0.1:5051/ if port 5000 is in use)
+
+## Deployment on Vercel
+
+This project is configured for easy deployment on Vercel:
+
+1) Install Vercel CLI:
+```bash
+npm i -g vercel
+```
+
+2) Login and deploy:
+```bash
+vercel login
+vercel
+```
+
+3) For production deployment:
+```bash
+vercel --prod
+```
+
+The project includes:
+- `vercel.json` - Deployment configuration
+- `api/index.py` - Serverless-compatible Flask app
+- `.vercelignore` - Files excluded from deployment
 
 ## How to Use (Web UI)
 - 1. Read a blog URL: paste a link and click Read. The app extracts the main article text and synthesizes speech.
